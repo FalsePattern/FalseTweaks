@@ -27,6 +27,7 @@ import com.falsepattern.falsetweaks.config.ModuleConfig;
 import com.falsepattern.falsetweaks.modules.threadedupdates.ThreadTessellator;
 import com.falsepattern.falsetweaks.modules.threadedupdates.ThreadedUpdateHooks;
 import com.falsepattern.falsetweaks.modules.threadedupdates.saftey.IBlockExt;
+import com.falsepattern.falsetweaks.modules.threading.MainThreadContainer;
 import com.ventooth.beddium.api.task.SimpleChunkBuilderMeshingTask;
 import com.ventooth.beddium.api.task.WorldRenderRegion;
 import it.unimi.dsi.fastutil.ints.IntList;
@@ -88,7 +89,12 @@ public abstract class FTChunkBuilderMeshingTask extends SimpleChunkBuilderMeshin
 
         @Override
         protected void setRenderPass(int pass) {
-            ThreadedUpdateHooks.setWorldRenderPass(pass);
+            if (MainThreadContainer.isMainThread()) {
+                // It's valid for this to be called from the main thread
+                SimpleChunkBuilderMeshingTask.setForgeRenderPass(pass);
+            } else {
+                ThreadedUpdateHooks.setWorldRenderPass(pass);
+            }
             setTriangulatorRenderPass(pass);
         }
 
