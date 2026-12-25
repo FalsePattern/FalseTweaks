@@ -122,5 +122,10 @@ public abstract class Perf_ClippingHelperImplMixin_NoFastCraft extends ClippingH
         frustum[5][2] = clippingMatrixArr[11] + clippingMatrixArr[10];
         frustum[5][3] = clippingMatrixArr[15] + clippingMatrixArr[14];
         this.normalize(frustum, 5);
+
+        // Ensure the old arrays are still valid
+        ft$projectionMatrix.get(this.projectionMatrix);
+        ft$modelViewMatrix.get(this.modelviewMatrix);
+        ft$clippingMatrix.get(this.clippingMatrix);
     }
 }
